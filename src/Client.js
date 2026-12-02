@@ -297,7 +297,9 @@ class Client extends EventEmitter {
                     ) {
                         // refresh qr code
                         await this.pupPage.evaluate(() => {
-                            window.require('WAWebCmd').Cmd.refreshQR();
+                            window
+                                .require('WAWebBackendEventBus')
+                                .BackendEventBus.triggerRefreshQR();
                         });
                     }
                 },
@@ -692,7 +694,9 @@ class Client extends EventEmitter {
                 clearInterval(window.codeInterval);
                 window.codeInterval = undefined;
             }
-            window.require('WAWebLaunchSocketUtils').refreshQR();
+            window
+                .require('WAWebBackendEventBus')
+                .BackendEventBus.triggerRefreshQR();
             await window
                 .require('WAWebAltDeviceLinkingApi')
                 .initializeQRLinking();
